@@ -14,12 +14,12 @@ A modern Android application for user management built with **MVVM Clean Archite
 ## 📱 Features
 
 ### Core Features
-- **Home Screen**: Displays a list of persons with their details
+- **Home Screen**: Displays a list of Users with their details
   - Shows "No data found" message when the list is empty (لا توجد بيانات)
   - Floating Action Button to add new entries
   - Real-time data updates with StateFlow
   
-- **Add Screen**: Form to add a new person
+- **Add Screen**: Form to add a new User
   - Name field
   - Age dropdown (18-50)
   - Job Title field
@@ -47,25 +47,25 @@ com.usermanagementdemo/
 ├── data/                              # Data Layer
 │   ├── local/
 │   │   ├── dao/
-│   │   │   ├── PersonDao.kt           # Room DAO for Person
+│   │   │   ├── UserDao.kt           # Room DAO for User
 │   │   │   └── SettingsDao.kt         # Room DAO for Settings (Language)
 │   │   ├── database/
 │   │   │   └── AppDatabase.kt         # Room Database (v2 with migration)
 │   │   ├── entity/
-│   │   │   ├── PersonEntity.kt        # Person Room Entity
+│   │   │   ├── UserEntity.kt        # User Room Entity
 │   │   │   └── SettingsEntity.kt      # Settings Room Entity (Language)
 │   │   └── LanguageManager.kt         # Language management utilities
 │   └── repository/
-│       └── PersonRepositoryImpl.kt    # Repository implementation
+│       └── UserRepositoryImpl.kt    # Repository implementation
 │
 ├── domain/                            # Domain Layer
 │   ├── model/
-│   │   └── Person.kt                  # Domain model
+│   │   └── User.kt                  # Domain model
 │   ├── repository/
-│   │   └── PersonRepository.kt        # Repository interface
+│   │   └── UserRepository.kt        # Repository interface
 │   └── usecase/
-│       ├── AddPersonUseCase.kt        # Add person use case
-│       └── GetAllPersonsUseCase.kt    # Get all persons use case
+│       ├── AddUserUseCase.kt        # Add User use case
+│       └── GetAllUsersUseCase.kt    # Get all Users use case
 │
 ├── presentation/                      # Presentation Layer
 │   ├── add/
@@ -80,7 +80,7 @@ com.usermanagementdemo/
 │   │   ├── HomeState.kt               # Home screen state
 │   │   ├── HomeViewModel.kt           # Home ViewModel with language support
 │   │   └── components/
-│   │       └── PersonItem.kt          # Person list item component
+│   │       └── UserItem.kt          # User list item component
 │   └── navigation/
 │       ├── NavGraph.kt                # Navigation graph
 │       └── Screen.kt                  # Screen routes
@@ -143,7 +143,7 @@ com.usermanagementdemo/
 
 | Home Screen (English) | Home Screen (Arabic) | Add Screen |
 |----------------------|---------------------|------------|
-| User list with "En→Ar" toggle | قائمة المستخدمين مع "Ar→En" | Form to add new person |
+| User list with "En→Ar" toggle | قائمة المستخدمين مع "Ar→En" | Form to add new User |
 
 ---
 
@@ -164,7 +164,7 @@ com.usermanagementdemo/
 │  │  HomeViewModel  │    │  AddViewModel   │                    │
 │  │                 │    │                 │                    │
 │  │ + state         │    │ + state         │                    │
-│  │ + currentLang   │    │ + addPerson()   │                    │
+│  │ + currentLang   │    │ + addUser()   │                    │
 │  │ + toggleLang()  │    │                 │                    │
 │  └─────────────────┘    └─────────────────┘                    │
 └─────────────────────────────────────────────────────────────────┘
@@ -175,7 +175,7 @@ com.usermanagementdemo/
 │                    (Domain Layer)                               │
 │                                                                 │
 │  ┌─────────────────────┐  ┌─────────────────────┐              │
-│  │ GetAllPersonsUseCase│  │  AddPersonUseCase   │              │
+│  │ GetAllUsersUseCase│  │  AddUserUseCase   │              │
 │  └─────────────────────┘  └─────────────────────┘              │
 └─────────────────────────────────────────────────────────────────┘
                               │
@@ -185,7 +185,7 @@ com.usermanagementdemo/
 │                    (Data Layer)                                 │
 │                                                                 │
 │  ┌─────────────────────┐  ┌─────────────────────┐              │
-│  │ PersonRepositoryImpl│  │  LanguageManager    │              │
+│  │ UserRepositoryImpl│  │  LanguageManager    │              │
 │  └─────────────────────┘  └─────────────────────┘              │
 └─────────────────────────────────────────────────────────────────┘
                               │
@@ -194,9 +194,9 @@ com.usermanagementdemo/
 │                     Room Database                               │
 │                                                                 │
 │  ┌─────────────────┐    ┌─────────────────┐                    │
-│  │   PersonDao     │    │   SettingsDao   │                    │
+│  │   UserDao     │    │   SettingsDao   │                    │
 │  │                 │    │                 │                    │
-│  │ persons table   │    │ settings table  │                    │
+│  │ Users table   │    │ settings table  │                    │
 │  │                 │    │ (language pref) │                    │
 │  └─────────────────┘    └─────────────────┘                    │
 └─────────────────────────────────────────────────────────────────┘
