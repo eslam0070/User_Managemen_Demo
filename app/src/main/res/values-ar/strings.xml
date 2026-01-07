@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">إدارة المستخدمين</string>
+    <string name="user_management_demo">إدارة المستخدمين</string>
+    <string name="add">إضافة</string>
+    <string name="back">رجوع</string>
+    <string name="no_data_found">لا توجد بيانات</string>
+    <string name="add_person">إضافة شخص</string>
+    <string name="name">الاسم</string>
+    <string name="age">العمر</string>
+    <string name="job_title">المسمى الوظيفي</string>
+    <string name="gender">الجنس</string>
+    <string name="male">ذكر</string>
+    <string name="female">أنثى</string>
+    <string name="adding">جاري الإضافة...</string>
+    <string name="years">%d سنة</string>
+    <string name="change_language">تغيير اللغة</string>
+    <string name="arabic">العربية</string>
+    <string name="english">الإنجليزية</string>
+</resources>
