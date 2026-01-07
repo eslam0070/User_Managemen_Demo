@@ -2,8 +2,8 @@ package com.usermanagementdemo.presentation.add
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.usermanagementdemo.domain.model.Person
-import com.usermanagementdemo.domain.usecase.AddPersonUseCase
+import com.usermanagementdemo.domain.model.User
+import com.usermanagementdemo.domain.usecase.AddUserUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,7 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AddViewModel @Inject constructor(
-    private val addPersonUseCase: AddPersonUseCase
+    private val addUserUseCase: AddUserUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(AddState())
@@ -51,13 +51,13 @@ class AddViewModel @Inject constructor(
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true, errorMessage = null)
             try {
-                val person = Person(
+                val user = User(
                     name = currentState.name,
                     age = currentState.age,
                     jobTitle = currentState.jobTitle,
                     gender = currentState.gender
                 )
-                addPersonUseCase(person)
+                addUserUseCase(user)
                 _state.value = _state.value.copy(isLoading = false, isSuccess = true)
             } catch (e: Exception) {
                 _state.value = _state.value.copy(

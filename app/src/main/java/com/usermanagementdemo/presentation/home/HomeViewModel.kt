@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.usermanagementdemo.data.local.LanguageManager
-import com.usermanagementdemo.domain.usecase.GetAllPersonsUseCase
+import com.usermanagementdemo.domain.usecase.GetAllUsersUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -16,7 +16,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val getAllPersonsUseCase: GetAllPersonsUseCase,
+    private val getAllUsersUseCase: GetAllUsersUseCase,
     private val languageManager: LanguageManager
 ) : ViewModel() {
 
@@ -33,9 +33,9 @@ class HomeViewModel @Inject constructor(
     private fun loadPersons() {
         viewModelScope.launch {
             _state.value = _state.value.copy(isLoading = true)
-            getAllPersonsUseCase().collect { persons ->
+            getAllUsersUseCase().collect { persons ->
                 _state.value = _state.value.copy(
-                    persons = persons,
+                    users = persons,
                     isLoading = false
                 )
             }

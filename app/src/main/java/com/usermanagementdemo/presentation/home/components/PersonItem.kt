@@ -17,14 +17,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.usermanagementdemo.R
-import com.usermanagementdemo.domain.model.Person
+import com.usermanagementdemo.domain.model.User
 
 @Composable
-fun PersonItem(person: Person) {
-    val genderDisplay = when (person.gender) {
+fun PersonItem(user: User) {
+    val genderDisplay = when (user.gender) {
         "Male" -> stringResource(R.string.male)
         "Female" -> stringResource(R.string.female)
-        else -> person.gender
+        else -> user.gender
     }
 
     Card(
@@ -44,12 +44,12 @@ fun PersonItem(person: Person) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = person.name,
+                    text = user.name,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = stringResource(R.string.years, person.age),
+                    text = stringResource(R.string.years, user.age),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -60,7 +60,7 @@ fun PersonItem(person: Person) {
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = person.jobTitle,
+                    text = user.jobTitle,
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(

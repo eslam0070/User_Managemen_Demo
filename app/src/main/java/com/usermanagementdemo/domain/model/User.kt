@@ -1,7 +1,7 @@
 package com.usermanagementdemo.domain.model
 
 
-data class Person(
+data class User(
     val gender: String,
     val jobTitle: String,
     val age: Int,

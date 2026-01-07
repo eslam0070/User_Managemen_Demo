@@ -5,11 +5,11 @@ import androidx.room.Room
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.usermanagementdemo.data.local.LanguageManager
-import com.usermanagementdemo.data.local.dao.PersonDao
+import com.usermanagementdemo.data.local.dao.UserDao
 import com.usermanagementdemo.data.local.dao.SettingsDao
 import com.usermanagementdemo.data.local.database.AppDatabase
-import com.usermanagementdemo.data.repository.PersonRepositoryImpl
-import com.usermanagementdemo.domain.repository.PersonRepository
+import com.usermanagementdemo.data.repository.UserRepositoryImpl
+import com.usermanagementdemo.domain.repository.UserRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -43,7 +43,7 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun providePersonDao(database: AppDatabase): PersonDao {
+    fun providePersonDao(database: AppDatabase): UserDao {
         return database.personDao()
     }
 
@@ -61,8 +61,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun providePersonRepository(personDao: PersonDao): PersonRepository {
-        return PersonRepositoryImpl(personDao)
+    fun providePersonRepository(userDao: UserDao): UserRepository {
+        return UserRepositoryImpl(userDao)
     }
 }
 

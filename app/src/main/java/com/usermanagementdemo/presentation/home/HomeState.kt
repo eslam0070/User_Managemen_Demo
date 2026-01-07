@@ -1,10 +1,10 @@
 package com.usermanagementdemo.presentation.home
-import com.usermanagementdemo.domain.model.Person
+import com.usermanagementdemo.domain.model.User
 
 
 
 data class HomeState(
     val isLoading: Boolean = false,
-    val persons: List<Person> = emptyList(),
+    val users: List<User> = emptyList(),
 )
 

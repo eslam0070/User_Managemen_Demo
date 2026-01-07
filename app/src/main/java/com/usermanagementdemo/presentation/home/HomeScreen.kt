@@ -76,7 +76,7 @@ fun HomeScreen(
             }
         }
     ) { paddingValues ->
-        if (state.persons.isEmpty()) {
+        if (state.users.isEmpty()) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -98,8 +98,8 @@ fun HomeScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 item { Spacer(modifier = Modifier.height(8.dp)) }
-                items(state.persons) { person ->
-                    PersonItem(person = person)
+                items(state.users) { person ->
+                    PersonItem(user = person)
                 }
                 item { Spacer(modifier = Modifier.height(8.dp)) }
             }
